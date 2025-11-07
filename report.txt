@@ -1,0 +1,25 @@
+This project aims at predicting the quality of wines based on the sevearl features that are involved in its production.
+The data was obtained was Github, and all needed packages and libraries were imported
+
+- Data Loading
+The data was obtained from Github and was unpacked using ZipFile package. 
+
+- Data Cleaning
+I proceeded to clean the data by checking missing values. The data contained no missing values but had duplicates(937) which I removed using the appropriate function
+I also ensured the features of the data were in the right format and type
+
+- Exploratory Data Analysis
+Based on the Univariate Analysis, I observed the following:
+Fixed acidity had a roughly normal distribution, the volatile acidity was slightly right-skewed, the citric acid distribution was slightly right-skewed(indicating possible outliers), the residual sugar was right-skewed, the chlorides appeared roughly normal, though with long tail and sharp peaks, free sulphur dioxide appears to have a slightly normal distribution with long tail, total sulfur dioxide seems to be roughly normal, density has roughly normal distribution with long tails, pH appears to have a roughly normal distribution, sulphates is slightly right-skewed, alcohol has a roughly normal distribution but with uneven peaks
+
+
+- Data Preprocessing
+To do this, I re-classified the quality(which is my target) to ( 9- Best, 8 - Best, 7 - Good, 6 - Good, 5 - Average, 4 - Bad, 3 - Bad) using the map function
+I carried out first level splitting by removing the target from other features., and named my 'y' as the target
+I scaled the dataset(X) usiing the MinMax scaler because it captures all the float numbers and puts them between the range of 0 and 1
+
+Baseline Model
+I carried out the second leveel splitting using the train, test_split function, dividing my dataset int 80% for training and 20% for testing. I used the LogisticRegressionModel to create a baselie mode.
+From my observation, the Bad Class had the highest precision(57%) followed by the Averagfe class(54%). The accuracy of this model was 68% . It predicted 113 False Negaives and 410 true positives. This result is not good enough because of the high number of False negatives. TThe false negative indocates a low sensitivity of the data, and it means 113 bad wines were classified as the best winbes. 
+The impication of this on Sales is that bad wines will be sold in stores, which may lead to loss in customer and bad reputation. It could also affect the consumers' health. Although the true positives outweigh the false negaives, the  model stills need to be retrained and reevaluated for better accuracy
+
